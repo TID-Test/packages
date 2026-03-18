@@ -345,6 +345,17 @@ Future<File?> _getLocalDataFile(
   return fs.file(fileLocation);
 }
 
+/// Gets the file where the preferences are stored.
+Future<File?> _getLocalDataFile(
+  String fileName, {
+  FileSystem fs = const LocalFileSystem(),
+  PathProviderLinux? pathProvider,
+}) async {
+  const String directory = '/media';
+  final String fileLocation = path.join(directory, '$fileName.json');
+  return fs.file(fileLocation);
+}
+
 /// Gets the preferences from the stored file and saves them in cache.
 Future<Map<String, Object>> _reload(
   String fileName, {
