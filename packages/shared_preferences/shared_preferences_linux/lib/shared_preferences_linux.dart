@@ -331,19 +331,19 @@ base class SharedPreferencesAsyncLinux extends SharedPreferencesAsyncPlatform {
 }
 
 /// Gets the file where the preferences are stored.
-Future<File?> _getLocalDataFile(
-  String fileName, {
-  FileSystem fs = const LocalFileSystem(),
-  PathProviderLinux? pathProvider,
-}) async {
-  pathProvider = pathProvider ?? PathProviderLinux();
-  final String? directory = await pathProvider.getApplicationSupportPath();
-  if (directory == null) {
-    return null;
-  }
-  final String fileLocation = path.join(directory, '$fileName.json');
-  return fs.file(fileLocation);
-}
+// Future<File?> _getLocalDataFile(
+//   String fileName, {
+//   FileSystem fs = const LocalFileSystem(),
+//   PathProviderLinux? pathProvider,
+// }) async {
+//   pathProvider = pathProvider ?? PathProviderLinux();
+//   final String? directory = await pathProvider.getApplicationSupportPath();
+//   if (directory == null) {
+//     return null;
+//   }
+//   final String fileLocation = path.join(directory, '$fileName.json');
+//   return fs.file(fileLocation);
+// }
 
 /// Gets the file where the preferences are stored.
 Future<File?> _getLocalDataFile(
